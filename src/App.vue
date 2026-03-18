@@ -21,13 +21,13 @@
               <router-link class="nav-link" to="/">Home</router-link>
             </li>
             <li class="nav-item">
-              <router-link class="nav-link" to="/product">Product</router-link>
+              <router-link class="nav-link" to="/product_api">product_api</router-link>
             </li>
             <li class="nav-item">
-              <router-link class="nav-link" to="/cart">Cart</router-link>
+              <router-link class="nav-link" to="/product_list">product_list</router-link>
             </li>
             <li class="nav-item">
-              <router-link class="nav-link" to="/about">About</router-link>
+              <router-link class="nav-link" to="/gold">gold</router-link>
             </li>
             <li class="nav-item">
               <router-link class="nav-link" to="/contact">Contact</router-link>
