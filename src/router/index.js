@@ -22,15 +22,35 @@ const routes = [
     name: 'product_api',
     component: () => import('../views/product_api.vue')
   },
-    {
+  {
     path: '/product_list',
     name: 'product_list',
     component: () => import('../views/product_list.vue')
   },
-    {
+  {
     path: '/gold',
     name: 'gold',
     component: () => import('../views/gold.vue')
+  },
+  {
+    path: '/show_customer',
+    name: 'show_customer',
+    component: () => import('../views/show_customer.vue')
+  },
+  {
+    path: '/show_employees',
+    name: 'show_employees',
+    component: () => import('../views/show_employees.vue')
+  },
+  {
+    path: '/login',
+    name: 'login',
+    component: () => import('../views/login.vue')
+  },
+  {
+    path: '/register',
+    name: 'register',
+    component: () => import('../views/register.vue')
   }
 ]
 

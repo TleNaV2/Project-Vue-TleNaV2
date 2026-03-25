@@ -1,64 +1,104 @@
-```vue
 <template>
   <div id="app">
-
-    <nav class="navbar navbar-expand-lg fixed-top" style="background-color:#f07a4b;">
+    <nav class="navbar navbar-expand-lg navbar-dark bg-orange fixed-top shadow-sm">
       <div class="container">
 
-        <router-link class="navbar-brand" to="/">Shop DD</router-link>
+        <router-link class="navbar-brand fw-bold" to="/">MyShop</router-link>
 
-        <button
-          class="navbar-toggler"
-          type="button"
-          data-bs-toggle="collapse"
-          data-bs-target="#navbarNav"
-        >
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
           <span class="navbar-toggler-icon"></span>
         </button>
+
         <div class="collapse navbar-collapse" id="navbarNav">
-          <ul class="navbar-nav me-auto">
+          <ul class="navbar-nav">
+
             <li class="nav-item">
               <router-link class="nav-link" to="/">Home</router-link>
             </li>
-            <li class="nav-item">
-              <router-link class="nav-link" to="/product_api">product_api</router-link>
+
+            <!-- Customer Dropdown -->
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Customer</a>
+              <ul class="dropdown-menu">
+                <li>
+                  <router-link class="dropdown-item" to="/show_customer">Show Customer</router-link>
+                </li>
+                <li>
+                  <router-link class="dropdown-item" to="/show_employees">Show Employees</router-link>
+                </li>
+              </ul>
             </li>
+
             <li class="nav-item">
-              <router-link class="nav-link" to="/product_list">product_list</router-link>
+              <router-link class="nav-link" to="/product_list">Product List</router-link>
             </li>
+
             <li class="nav-item">
-              <router-link class="nav-link" to="/gold">gold</router-link>
+              <router-link class="nav-link" to="/gold">Gold</router-link>
             </li>
+
+            <li class="nav-item">
+              <router-link class="nav-link" to="/about">About</router-link>
+            </li>
+
             <li class="nav-item">
               <router-link class="nav-link" to="/contact">Contact</router-link>
             </li>
+
+            <!-- Login Dropdown -->
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Login</a>
+              <ul class="dropdown-menu">
+                <li>
+                  <router-link class="dropdown-item" to="/login">Login</router-link>
+                </li>
+                <li>
+                  <router-link class="dropdown-item" to="/register">Register</router-link>
+                </li>
+              </ul>
+            </li>
+
           </ul>
         </div>
       </div>
     </nav>
+
     <router-view/>
   </div>
-
 </template>
 
 <style>
-body{
-  padding-top:80px;
+body {
+  padding-top: 80px;
 }
 
-#app {
-  font-family: Avenir, Helvetica, Arial, sans-serif;
-  text-align: center;
-  color: #2c3e50;
+.bg-orange {
+  background: linear-gradient(135deg, #f07a4b, #ff9a6c);
 }
 
-nav a {
+.dropdown-menu {
+  border-radius: 10px;
+  transition: 0.3s;
+}
+
+.dropdown-item:hover {
+  background-color: #42b983;
+  color: white;
+}
+
+.nav-item.dropdown > a {
+  cursor: pointer;
+}
+
+.nav-link.router-link-exact-active {
   font-weight: bold;
-  color: #2c3e50;
+  color: #42b983 !important;
 }
 
-nav a.router-link-exact-active {
-  color: #42b983;
+.nav-link:hover,
+.dropdown-toggle:hover {
+  font-weight: bold;
+  color: #42b983 !important;
+  transition: all 0.3s ease;
 }
 </style>
-```
