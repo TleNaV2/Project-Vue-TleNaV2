@@ -4,7 +4,9 @@
       <div class="col-md-6">
         <div class="card shadow-lg p-5">
           <h2 class="text-center mb-4 fw-bold">Login</h2>
-          
+
+          <LogoutButton :user="currentUser || 'Guest'" @logout="handleLogout" />
+
           <form @submit.prevent="handleLogin">
             <div class="mb-3">
               <label for="username" class="form-label">Username</label>
@@ -61,10 +63,13 @@
 </template>
 
 <script setup>
-import { ref } from 'vue'
+import { ref, computed } from 'vue'
 import { useRouter } from 'vue-router'
+import LogoutButton from '../components/LogoutButton.vue'
 
 const router = useRouter()
+const currentUser = ref(localStorage.getItem('username') || '')
+const isLoggedIn = computed(() => currentUser.value.trim() !== '')
 const form = ref({
   username: '',
   password: '',
@@ -78,11 +83,25 @@ const handleLogin = () => {
   }
 
   alert(`Welcome back, ${form.value.username}!`)
+
   if (form.value.rememberMe) {
     localStorage.setItem('username', form.value.username)
+  } else {
+    localStorage.removeItem('username')
   }
-  
+
+  isLoggedIn.value = true
+  currentUser.value = form.value.username
+
   router.push('/')
+}
+
+const handleLogout = () => {
+  localStorage.removeItem('username')
+  isLoggedIn.value = false
+  currentUser.value = ''
+  alert('You have been logged out.')
+  router.push('/login')
 }
 </script>
 

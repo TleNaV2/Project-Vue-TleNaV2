@@ -4,7 +4,12 @@
       <div class="col-md-6">
         <div class="card shadow-lg p-5">
           <h2 class="text-center mb-4 fw-bold">Register</h2>
-          
+
+          <div class="mb-3 d-flex justify-content-between align-items-center">
+            <div v-if="isLoggedIn" class="text-success">เข้าสู่ระบบแล้ว: {{ currentUser }}</div>
+            <button v-if="isLoggedIn" class="btn btn-outline-danger btn-sm" @click="handleLogout">Log out</button>
+          </div>
+
           <form @submit.prevent="handleRegister">
             <div class="mb-3">
               <label for="username" class="form-label">Username</label>
@@ -77,6 +82,8 @@ import { ref } from 'vue'
 import { useRouter } from 'vue-router'
 
 const router = useRouter()
+const isLoggedIn = ref(localStorage.getItem('username') ? true : false)
+const currentUser = ref(localStorage.getItem('username') || '')
 const form = ref({
   username: '',
   email: '',
@@ -96,6 +103,14 @@ const handleRegister = () => {
   }
 
   alert(`Welcome ${form.value.username}! Registration successful!`)
+  router.push('/login')
+}
+
+const handleLogout = () => {
+  localStorage.removeItem('username')
+  isLoggedIn.value = false
+  currentUser.value = ''
+  alert('You have been logged out.')
   router.push('/login')
 }
 </script>
